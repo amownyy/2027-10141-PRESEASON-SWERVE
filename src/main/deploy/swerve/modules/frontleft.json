@@ -1,0 +1,28 @@
+{
+  "drive": {
+    "type": "talonfx_krakenx60",
+    "id": 1,
+    "canbus": ""
+  },
+  "angle": {
+    "type": "sparkmax_neo2",
+    "id": 2,
+    "canbus": ""
+  },
+  "inverted": {
+    "drive": true,
+    "angle": false
+  },
+  "absoluteEncoder": {
+    "type": "cancoder_can",
+    "id": 9,
+    "channel": 0,
+    "canbus": ""
+  },
+  "absoluteEncoderOffset": 0,
+  "absoluteEncoderInverted": false,
+  "location": {
+    "front": 10.875,
+    "left": 10.875
+  }
+}
