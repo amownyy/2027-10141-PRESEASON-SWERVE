@@ -22,6 +22,18 @@ public final class Constants {
         public static final double SLOW_MODE_MULTIPLIER = 0.3;
     }
 
+    /** Tek modül testi. Ayarlar yine deploy/swerve içindeki dosyalardan okunur. */
+    public static final class ModuleTestConstants {
+        /** Takılı olan modül: frontleft, frontright, backleft veya backright. */
+        public static final String MODULE = "frontleft";
+
+        /** Çubuk sonuna kadar itilince teker hızı. */
+        public static final double MAX_SPEED_METERS_PER_SECOND = 1.5;
+        /** D-pad ile yön testinde motorlara verilen sabit voltajlar. */
+        public static final double DRIVE_JOG_VOLTS = 1.5;
+        public static final double AZIMUTH_JOG_VOLTS = 1.5;
+    }
+
     public static final class ControllerConstants {
         public static final int DRIVER_CONTROLLER_PORT = 0;
         public static final double JOYSTICK_DEADBAND = 0.08;

@@ -1,5 +1,7 @@
 # 10141 sezon öncesi swerve (roboRIO 2.0)
 
+> **Bu branch tek modül testi içindir.** Rehber: [TEK_MODUL_TESTI.md](TEK_MODUL_TESTI.md). Aşağısı dört modüllü robotu (`main`) anlatır.
+
 MK5i **R2 (6.03:1)**, Kraken X60 sürüş, SPARK MAX + NEO 2.0 yönlendirme, CANcoder, gyro yok.
 
 | Kütüphane | Sürüm | Not |

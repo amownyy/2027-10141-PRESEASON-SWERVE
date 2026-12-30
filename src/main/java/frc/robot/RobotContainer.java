@@ -4,52 +4,40 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
-import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 import frc.robot.Constants.ControllerConstants;
-import frc.robot.Constants.SwerveConstants;
-import frc.robot.subsystems.swerve.SwerveSubsystem;
-import yams.mechanisms.swerve.utility.SwerveInputStream;
+import frc.robot.Constants.ModuleTestConstants;
+import frc.robot.subsystems.swerve.SingleModuleSubsystem;
 
+/** Tek modül testi: dört modüllü sürüş main branch'inde. */
 public class RobotContainer {
 
     private final CommandXboxController driver =
             new CommandXboxController(ControllerConstants.DRIVER_CONTROLLER_PORT);
-    private final SwerveSubsystem swerve = new SwerveSubsystem();
+    private final SingleModuleSubsystem module = new SingleModuleSubsystem();
 
     public RobotContainer() {
         configureBindings();
     }
 
     private void configureBindings() {
-        // Xbox: ileri ve sol negatif gelir, WPILib'de ise +X ileri, +Y sol, +omega saat yönünün tersidir.
-        SwerveInputStream driveInput = swerve.inputStream(
-                        () -> -driver.getLeftY(),
-                        () -> -driver.getLeftX(),
-                        () -> -driver.getRightX())
-                .withDeadband(ControllerConstants.JOYSTICK_DEADBAND)
-                .withCubeTranslationControllerAxis()
-                .withCubeRotationControllerAxis();
+        // Xbox'ta ileri ve sol negatif gelir.
+        module.setDefaultCommand(module.driveWithStick(() -> -driver.getLeftY(), () -> -driver.getLeftX()));
 
-        swerve.setDefaultCommand(swerve.driveRobotRelative(
-                driveInput,
-                () -> driver.rightBumper().getAsBoolean() ? SwerveConstants.SLOW_MODE_MULTIPLIER : 1.0));
+        // PID'siz yön testi: tuş basılı kaldığı sürece.
+        driver.povUp().whileTrue(module.jogDrive(ModuleTestConstants.DRIVE_JOG_VOLTS));
+        driver.povDown().whileTrue(module.jogDrive(-ModuleTestConstants.DRIVE_JOG_VOLTS));
+        driver.povLeft().whileTrue(module.jogAzimuth(ModuleTestConstants.AZIMUTH_JOG_VOLTS));
+        driver.povRight().whileTrue(module.jogAzimuth(-ModuleTestConstants.AZIMUTH_JOG_VOLTS));
 
-        Trigger test = RobotModeTriggers.test();
-
-        // Normal sürüş
-        driver.x().and(test.negate()).whileTrue(swerve.lock());
-
-        // SysId: yalnızca Test modunda, tuş BASILI tutulduğu sürece çalışır.
-        driver.start().and(driver.y()).and(test).whileTrue(swerve.sysIdQuasistatic(Direction.kForward));
-        driver.start().and(driver.x()).and(test).whileTrue(swerve.sysIdQuasistatic(Direction.kReverse));
-        driver.back().and(driver.y()).and(test).whileTrue(swerve.sysIdDynamic(Direction.kForward));
-        driver.back().and(driver.x()).and(test).whileTrue(swerve.sysIdDynamic(Direction.kReverse));
+        // Sabit açılar: tuşların yeri tekerin döneceği yönü gösterir.
+        driver.y().whileTrue(module.goToAngle(0));
+        driver.x().whileTrue(module.goToAngle(90));
+        driver.a().whileTrue(module.goToAngle(180));
+        driver.b().whileTrue(module.goToAngle(-90));
     }
 
-    /** Henüz otonom yok: robot otonomda hareket etmez. */
+    /** Tek modül testinde otonom yok. */
     public Command getAutonomousCommand() {
-        return Commands.runOnce(() -> DriverStation.reportWarning("Otonom tanımlı değil.", false));
+        return Commands.runOnce(() -> DriverStation.reportWarning("Tek modül testinde otonom yok.", false));
     }
 }
